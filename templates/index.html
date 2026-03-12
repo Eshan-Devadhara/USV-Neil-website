@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>USV Neil - Charting Waters, Innovating Technologies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- model-viewer for 3D model -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#home" class="navbar-brand">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" class="navbar-logo" alt="USV Neil Logo">
+                USV NEIL
+            </a>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#model">3D Model</a></li>               
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <header id="home" class="section hero">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo-main-heading" alt="USV Neil Logo">
+        <h1>USV NEIL</h1>
+        <p class="tagline">Charting Waters, Innovating Technologies.</p>
+    </header>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About USV Neil</h2>
+            <p>
+                USV Neil is a high-speed, medium-payload unmanned surface vehicle (USV) designed
+                for maritime surveillance, logistics, and rescue missions. The platform focuses
+                on hydrodynamic efficiency, lightweight construction, and autonomous operation.
+            </p>
+            <p>
+                The system is engineered to assist naval and coast guard forces by reducing
+                human risk while increasing operational reach and situational awareness.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2>Key Features</h2>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Autonomous Navigation</h3>
+                    <p>AI-powered navigation for precision movement in complex maritime environments.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h3>Obstacle & Animal Detection</h3>
+                    <p>Computer vision–based detection using onboard cameras and sensors.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h3>Dual Motor Drive</h3>
+                    <p>Independent dual motors for high speed, redundancy, and maneuverability.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h3>Rescue Logistics</h3>
+                    <p>Payload bay for emergency supplies, flotation devices, and mission equipment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TECHNOLOGY ================= -->
+    <section id="technology" class="section">
+        <div class="container">
+            <h2>Underlying Technology</h2>
+            <ul>
+                <li><strong>Raspberry Pi 4:</strong> Central onboard processing and control.</li>
+                <li><strong>YOLOv5:</strong> Real-time object and obstacle detection.</li>
+                <li><strong>GPS & Sensors:</strong> Accurate positioning and environmental awareness.</li>
+                <li><strong>High-Resolution Camera:</strong> Surveillance and visual navigation.</li>
+                <li><strong>Fusion 360 Design:</strong> Hydrodynamic and structural optimization.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ================= ARCHITECTURE ================= -->
+    <section id="architecture" class="section">
+        <div class="container">
+            <h2>System Architecture</h2>
+
+            <div class="architecture-diagram-container">
+                <img src="{{ url_for('static', filename='images/archimage.png') }}"
+                     alt="USV Neil System Architecture Diagram"
+                     class="architecture-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3D MODEL ================= -->
+    <section id="model" class="section model-section">
+        <div class="container">
+            <h2>3D Model View</h2>
+        </div>
+
+        <!-- Full-width model viewer -->
+        <model-viewer src="{{ url_for('static', filename='models/usv_neil.glb') }}"
+                      camera-controls
+                      auto-rotate
+                      rotation-per-second="10deg"
+                      camera-orbit="90deg 75deg 2.5m"
+                      exposure="1"
+                      shadow-intensity="0.8"
+                      environment-image="neutral"
+                      style="width: 100%; height: 70vh;">
+        </model-viewer>
+
+
+
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2>Get in Touch</h2>
+
+            <div class="contact-content-wrapper">
+                <div class="contact-image-placeholder">
+                    <img src="{{ url_for('static', filename='images/contact_image.jpg') }}" alt="Contact">
+                </div>
+
+                <form action="{{ url_for('submit_contact') }}" method="POST">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <input type="tel" name="phone" placeholder="Phone Number">
+
+                    <select name="subject" required>
+                        <option value="" disabled selected>Select Subject</option>
+                        <option>General Inquiry</option>
+                        <option>Collaboration</option>
+                        <option>Technical Support</option>
+                    </select>
+
+                    <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 USV Neil. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

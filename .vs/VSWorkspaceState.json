@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\static",
+    "\\static\\css",
+    "\\static\\images",
+    "\\static\\js",
+    "\\static\\models",
+    "\\templates",
+    "\\venv",
+    "\\venv\\Include"
+  ],
+  "SelectedNode": "\\app.py",
+  "PreviewInSolutionExplorer": false
+}

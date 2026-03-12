@@ -1,0 +1,331 @@
+﻿/* =========================================================
+   RESET & ROOT VARIABLES
+========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-deep-ocean: #0A2A4A;
+    --color-mid-ocean: #1E598A;
+    --color-light-ocean: #3A8CC4;
+    --color-seafoam-white: #ffffff;
+    --color-aqua-blue: #6ec4e8;
+}
+
+/* =========================================================
+   BASE STYLES
+========================================================= */
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.7;
+    color: var(--color-seafoam-white);
+    background-color: var(--color-deep-ocean);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 50px;
+    padding-bottom: 10px;
+    position: relative;
+    text-align: center;
+}
+
+    h2::after {
+        content: '';
+        width: 80px;
+        height: 4px;
+        background-color: var(--color-aqua-blue);
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+    }
+
+h3 {
+    font-size: 30px;
+    font-weight: 500;
+    text-align: center;
+}
+
+p,
+li {
+    font-size: 20px;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 70px;
+    background: rgba(10, 42, 74, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+    .navbar .container {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8em;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-seafoam-white);
+}
+
+.navbar-logo {
+    height: 40px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--color-seafoam-white);
+    font-weight: 500;
+    position: relative;
+}
+
+    .navbar a::after {
+        content: '';
+        width: 0;
+        height: 2px;
+        background-color: var(--color-aqua-blue);
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        transition: width 0.3s ease;
+    }
+
+    .navbar a:hover::after {
+        width: 100%;
+    }
+
+/* =========================================================
+   SECTIONS (GLOBAL)
+========================================================= */
+.section {
+    padding: 120px 20px 80px;
+}
+
+    .section > .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+/* =========================================================
+   HERO
+========================================================= */
+#home {
+    min-height: 100vh;
+    background: url('../images/ocean_bg.jpg') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.logo-main-heading {
+    width: 250px;
+    margin-bottom: 20px;
+}
+
+.tagline {
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+/* =========================================================
+   ABOUT
+========================================================= */
+#about {
+    background-color: var(--color-mid-ocean);
+}
+
+/* =========================================================
+   FEATURES (AUTO-EXPAND FIX)
+========================================================= */
+#features {
+    background-color: var(--color-deep-ocean);
+    min-height: auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.feature-item {
+    background-color: var(--color-mid-ocean);
+    padding: 35px;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+    .feature-item:hover {
+        transform: translateY(-10px);
+    }
+
+/* =========================================================
+   TECHNOLOGY
+========================================================= */
+#technology {
+    background-color: var(--color-mid-ocean);
+}
+
+    #technology ul {
+        list-style: lower-roman;
+    }
+
+/* =========================================================
+   ARCHITECTURE
+========================================================= */
+#architecture {
+    background-color: var(--color-deep-ocean);
+}
+
+.architecture-diagram-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.architecture-img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* =========================================================
+   3D MODEL
+========================================================= */
+#model {
+    background-color: var(--color-light-ocean);
+}
+
+/* =========================================================
+   TEAM
+========================================================= */
+#team {
+    background-color: var(--color-deep-ocean);
+}
+
+.team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.team-member {
+    width: 260px;
+    padding: 25px;
+    background-color: var(--color-mid-ocean);
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* =========================================================
+   CONTACT – IMPROVED GET IN TOUCH
+========================================================= */
+#contact {
+    background-color: var(--color-mid-ocean);
+}
+
+.contact-content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-image-placeholder {
+    height: 520px;
+}
+
+    .contact-image-placeholder img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+form {
+    background-color: var(--color-deep-ocean);
+    padding: 45px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+input,
+textarea,
+select {
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    background-color: var(--color-aqua-blue);
+    color: #000;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+}
+
+    button:hover {
+        background-color: #8fd9f5;
+    }
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer {
+    background-color: var(--color-deep-ocean);
+    text-align: center;
+    padding: 30px;
+    font-size: 0.95em;
+}

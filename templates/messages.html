@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Messages</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic styling for the admin messages page, matching your ocean theme */
+        :root {
+            --color-deep-ocean: #0a1128;
+            --color-mid-ocean: #001f54;
+            --color-light-ocean: #034078;
+            --color-aqua-blue: #0A66C2;
+            --color-seafoam-white: #fefefe;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-deep-ocean);
+            color: var(--color-seafoam-white);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: var(--color-mid-ocean);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: var(--color-light-ocean);
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .message-card {
+            background-color: var(--color-deep-ocean);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease-in-out;
+        }
+        .message-card:hover {
+            transform: translateY(-5px);
+        }
+        .message-card p {
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        .message-card strong {
+            color: var(--color-aqua-blue);
+            min-width: 80px; /* Aligns labels */
+            display: inline-block;
+        }
+        .flash-messages {
+            background-color: rgba(110, 196, 232, 0.2);
+            color: var(--color-aqua-blue);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid var(--color-aqua-blue);
+        }
+        .no-messages {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.1em;
+            color: var(--color-light-ocean);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Submissions</h1>
+
+        {# Flash messages display here (e.g., if there's an error fetching messages) #}
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {# Loop through each message if there are any #}
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="message-card">
+                    <p><strong>ID:</strong> {{ msg.id }}</p>
+                    <p><strong>Name:</strong> {{ msg.name }}</p>
+                    <p><strong>Email:</strong> {{ msg.email }}</p>
+                    {# Display phone/subject as N/A if they are null/empty #}
+                    <p><strong>Phone:</strong> {{ msg.phone if msg.phone else 'N/A' }}</p>
+                    <p><strong>Subject:</strong> {{ msg.subject if msg.subject else 'N/A' }}</p>
+                    <p><strong>Message:</strong> {{ msg.message }}</p>
+                    <p><strong>Date:</strong> {{ msg.submission_date }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            {# Message if no submissions are found #}
+            <p class="no-messages">No messages yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
